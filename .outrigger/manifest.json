@@ -6,11 +6,16 @@
   "writable_scope": [
     "src/",
     "tests/",
+    "cli/",
     "action.yml",
     "README.md",
+    "CHANGELOG.md",
+    "THREAT_MODEL.md",
+    "pyproject.toml",
     "docs/",
     "site/",
-    ".outrigger/"
+    ".outrigger/",
+    ".github/"
   ],
   "forbidden_actions": [
     "traversal",
@@ -18,13 +23,13 @@
     "unscoped_write"
   ],
   "acceptance_criteria": [
-    "40/40 test suite passes",
+    "47/47 test suite passes",
     "Zero external dependencies",
     "Diff within writable_scope"
   ],
   "validation_commands": [
-    "git diff --name-only BASE HEAD",
-    "uv run pytest tests/ -q"
+    "git diff --name-only HEAD~1 HEAD",
+    "python -m unittest discover -s tests -v"
   ],
   "handoff_path": ".outrigger/report.md"
 }

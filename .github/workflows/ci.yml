@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -34,7 +36,8 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
 
-      - name: Verify Batch 2 Hub Report
+      - name: Run Outrigger containment check
         uses: ./
         with:
-          report-path: .outrigger/handoffs/batch-2-hub-report.md
+          manifest: .outrigger/manifest.json
+          python-version: ${{ matrix.python-version }}
