@@ -7,13 +7,13 @@
 
 Deterministic Git diff scope gates, OPS-1 manifest verification, credential-leak checks, and a stdlib MCP stdio proxy gate for autonomous coding workflows. See [`THREAT_MODEL.md`](./THREAT_MODEL.md) for OWASP Top 10 for LLMs mappings, NIST AI RMF alignment, and known non-goals.
 
-## Shipped Architecture Boundary
+## Version and Runtime Boundary
 
 | Component / Milestone | Status | Scope and Capability |
 | :--- | :--- | :--- |
-| **Outrigger `v0.3.0`** | Shipped | Standalone zero-dependency Python 3.10+ CLI (`outrigger check`, `outrigger verify`, `outrigger auth-gate`, `outrigger ledger`, `outrigger proxy`), composite GitHub Action, and stdlib MCP stdio proxy gate. Application-level policy boundary only; not an OS or kernel sandbox. |
-| **Outrigger `v0.2.0`** | Prior release | Zero-dependency CLI and Action for fail-closed Git diff and OPS-1 manifest scope gates (`outrigger check`, `outrigger verify`, 40 core tests). |
-| **Harbormaster** | Separate live runtime | Live MCP broker with line-delimited JSON-RPC 2.0 `stdio` path-containment interception (`ensure_within_scope`, error `-32602`) in `mcp_server.py`. Not part of the Outrigger package. |
+| **Outrigger `v0.3.0`** | Current source on `main`. Git tag not published. | Zero-dependency Python 3.10+ CLI (`outrigger check`, `outrigger verify`, `outrigger auth-gate`, `outrigger ledger`, `outrigger proxy`), composite GitHub Action, and stdlib MCP stdio proxy gate. 47 tests. Application-level policy boundary. |
+| **Outrigger `v0.2.0`** | Tagged release `v0.2.0`. | Zero-dependency CLI and Action for fail-closed Git diff and OPS-1 manifest scope gates (`outrigger check`, `outrigger verify`, 40 core tests). This tag does not include `outrigger proxy`. |
+| **Harbormaster** | Separate live runtime. Not part of the Outrigger package. | Live MCP broker with line-delimited JSON-RPC 2.0 `stdio` path-containment interception (`ensure_within_scope`, error `-32602`) in `mcp_server.py`. |
 
 ## 30-Second Reproducible Verification
 
@@ -84,14 +84,16 @@ Harbormaster remains the separate live MCP broker runtime. Outrigger's proxy is 
 
 ## Installation
 
-```bash
-pip install git+https://github.com/woodyardae/outrigger-protocol.git@v0.3.0
-```
-
-Until a `v0.3.0` tag is published, install from `main`:
+Current source is `v0.3.0` on `main`. Git tag `v0.3.0` is not published.
 
 ```bash
 pip install git+https://github.com/woodyardae/outrigger-protocol.git
+```
+
+Tagged release `v0.2.0`:
+
+```bash
+pip install git+https://github.com/woodyardae/outrigger-protocol.git@v0.2.0
 ```
 
 ## CLI and GitHub Action Usage
@@ -117,18 +119,19 @@ outrigger ledger --dir .outrigger/handoffs
 outrigger proxy --scope . -- python my_mcp_server.py
 ```
 
-Composite GitHub Action (`action.yml`, Python 3.12 default):
+Composite GitHub Action (`action.yml`, Python 3.12 default). Tagged release `v0.2.0`:
 
 ```yaml
 - uses: actions/checkout@v4
   with:
     fetch-depth: 0
-- uses: woodyardae/outrigger-protocol@v0.3.0
+- uses: woodyardae/outrigger-protocol@v0.2.0
   with:
     manifest: '.outrigger/manifest.json'
     python-version: '3.12'
 ```
 
+Current `v0.3.0` source on `main` uses `woodyardae/outrigger-protocol@main`. Git tag `v0.3.0` is not published.
 ## Local Test Verification
 
 ```bash
