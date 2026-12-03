@@ -4,7 +4,7 @@
 
 Outrigger Protocol `v0.3.0` is the current source on `main`. Git tag `v0.3.0` is not published. It is a zero-dependency Python 3.10+ standard-library CLI and composite GitHub Action with commands `outrigger check`, `outrigger verify`, `outrigger auth-gate`, `outrigger ledger`, and `outrigger proxy`. The stdlib suite on this source is 47 tests. Those commands enforce fail-closed Git diff scope checks, OPS-1 manifest validation, secret-presence checks, credential-leak scanning, and an MCP stdio proxy gate.
 
-Outrigger Protocol `v0.2.0` is the tagged release `v0.2.0`. That tag is a zero-dependency Python 3.10+ CLI and composite GitHub Action for `outrigger check` and `outrigger verify`, with 40 core tests. The `v0.2.0` tag does not include `outrigger proxy`.
+Outrigger Protocol `v0.2.0` is the tagged release `v0.2.0`. That tag is a zero-dependency Python 3.10+ CLI and composite GitHub Action for `outrigger check`, `outrigger verify`, `outrigger auth-gate`, and `outrigger ledger`, with 40 core tests. The `v0.2.0` tag does not include `outrigger proxy`.
 
 Outrigger operates strictly as an application-level policy boundary. It never acts as an operating-system sandbox, container runtime, or kernel isolation layer.
 
