@@ -12,7 +12,7 @@ Deterministic Git diff scope gates, OPS-1 manifest verification, credential-leak
 | Component / Milestone | Status | Scope and Capability |
 | :--- | :--- | :--- |
 | **Outrigger `v0.3.0`** | Current source on `main`. Git tag not published. | Zero-dependency Python 3.10+ CLI (`outrigger check`, `outrigger verify`, `outrigger auth-gate`, `outrigger ledger`, `outrigger proxy`), composite GitHub Action, and stdlib MCP stdio proxy gate. 47 tests. Application-level policy boundary. |
-| **Outrigger `v0.2.0`** | Tagged release `v0.2.0`. | Zero-dependency CLI and Action (`outrigger check`, `outrigger verify`, `outrigger auth-gate`, `outrigger ledger`, 40 core tests). This tag does not include `outrigger proxy`. |
+| **Outrigger `v0.2.0`** | Tagged release `v0.2.0`. | Zero-dependency Python 3.9+ CLI and Action (`outrigger check`, `outrigger verify`, `outrigger auth-gate`, `outrigger ledger`, 40 tests). This tag does not include `outrigger proxy`. |
 | **Harbormaster** | Separate live runtime. Not part of the Outrigger package. | Live MCP broker with line-delimited JSON-RPC 2.0 `stdio` path-containment interception (`ensure_within_scope`, error `-32602`) in `mcp_server.py`. |
 
 ## 30-Second Reproducible Verification
